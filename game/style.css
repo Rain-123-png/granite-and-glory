@@ -1,0 +1,40 @@
+/* Granite & Glory — page chrome. The game itself is WebGL + a canvas HUD;
+   this sheet only frames the stage and the HTML cards (title / pause / result). */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #060b16; }
+body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #eef4ff; }
+#stage { position: fixed; inset: 0; }
+#gl, #hud { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#hud { pointer-events: none; }
+
+#card {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(560px, 92vw); padding: 34px 40px 30px; text-align: center;
+  background: linear-gradient(165deg, rgba(10, 24, 48, .93), rgba(6, 12, 26, .95));
+  border: 1px solid rgba(140, 190, 255, .45); border-radius: 18px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .65), inset 0 1px 0 rgba(255, 255, 255, .14);
+  backdrop-filter: blur(4px);
+}
+#card.hidden { display: none; }
+#card .kicker { letter-spacing: .34em; font-size: 12px; color: #8fc3ff; text-transform: uppercase; }
+#card h1 { font-size: 44px; line-height: 1.05; margin: 8px 0 4px; font-weight: 800;
+  background: linear-gradient(180deg, #ffffff, #a9cdf5); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#card h2 { font-size: 30px; margin: 6px 0; }
+#card p { color: #c4d8f2; font-size: 15px; line-height: 1.55; margin: 8px 0; }
+#card .rules { text-align: left; margin: 14px auto 4px; max-width: 440px; font-size: 14px; color: #c4d8f2; line-height: 1.7; }
+#card .rules b { color: #fff; }
+#card .row { display: flex; gap: 10px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+#card button {
+  pointer-events: auto; cursor: pointer; border: 1px solid rgba(150, 200, 255, .55);
+  background: linear-gradient(180deg, #1d4e89, #12325c); color: #fff;
+  font-size: 16px; font-weight: 700; padding: 11px 22px; border-radius: 999px;
+  transition: transform .08s ease, filter .12s ease;
+}
+#card button:hover { filter: brightness(1.25); transform: translateY(-1px); }
+#card button.primary { background: linear-gradient(180deg, #d83a34, #9c1f1a); border-color: #ffb3ab; }
+#card button.sel { outline: 2px solid #ffd34d; }
+#card .big-score { font-size: 54px; font-weight: 800; margin: 4px 0; }
+#card .big-score .red { color: #ff6b61; } #card .big-score .gold { color: #ffd34d; }
+#card table { margin: 12px auto; border-collapse: collapse; font-size: 15px; }
+#card td, #card th { padding: 4px 12px; border-bottom: 1px solid rgba(140, 190, 255, .25); }
+#card .foot { font-size: 12.5px; color: #7e97b8; margin-top: 14px; }
